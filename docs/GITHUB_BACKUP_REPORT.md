@@ -6,7 +6,7 @@ Local baseline only. GitHub backup remains unverified.
 - Branch `main` began with no local history or index entries.
 - Baseline commit `3701ca8b64a29b6f92fa785ef2b07d7a8ecce5c0` contains 79 files. This report follows in a separate commit.
 - Private visibility is expected but unverified. GitHub CLI was unavailable and HTTPS Git authentication failed before remote references could be read.
-- Push confirmation is pending. No push attempted. Annotated tag `v0.3.0-phase3` has not been created locally. Remote tag status is unknown.
+- The user authorized the first normal push to origin/main on 2026-12-31, conditional on private visibility, remote history, tag and security checks. No push attempted. The configured credential helper could not run basctl. Anonymous API access returned HTTP 404, which cannot establish visibility. Remote commit comparison is pending. Annotated tag `v0.3.0-phase3` has not been created locally. Remote tag status is unknown.
 
 ## Scope and security
 
@@ -14,7 +14,7 @@ The baseline contains the API, forecasting, AI integrations, migrations, fronten
 
 Excluded local credentials, environment overrides, service exports, certificates, uploads, customer datasets and reports, databases, dependency directories, caches, build outputs and archives. Restore secrets separately through approved service bindings.
 
-Local filename and pattern checks covered all 79 candidate files and staged blobs. No embedded secrets identified. Matches reviewed included runtime references, generated test values and an archive digest. Gitleaks, TruffleHog and detect-secrets were unavailable. There were no earlier local commits to scan. Remote history remains unchecked. Local git fsck passed.
+Local filename and pattern checks covered all 79 candidate files and staged blobs. No embedded secrets identified. Matches reviewed included runtime references, generated test values and an archive digest. Gitleaks, TruffleHog and detect-secrets were unavailable. There were no earlier local commits to scan. Remote history remains unchecked. Local git fsck passed. A repeat scan of the 80 indexed files at f740cdf9b7c597f8bb9cc028e0277bd4b67f94be found no additional issues. Report matches were Git hashes.
 
 ## Checks executed
 
