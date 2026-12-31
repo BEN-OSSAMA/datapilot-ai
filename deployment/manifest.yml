@@ -1,0 +1,29 @@
+applications:
+  - name: datapilot-api
+    path: ../apps/api
+    memory: 2G
+    disk_quota: 3G
+    instances: 1
+    buildpacks: [python_buildpack]
+    command: uvicorn app.main:app --host 0.0.0.0 --port $PORT --no-access-log --log-level info
+    health-check-type: http
+    health-check-http-endpoint: /health
+    random-route: true
+    services: [datapilot-auth]
+    env:
+      APP_ENV: production
+      WEB_ORIGIN: ((web_origin))
+      AI_CORE_ENABLED: "false"
+      AI_ALLOW_PROBE: "false"
+  - name: datapilot-web
+    path: ../apps/web
+    memory: 1G
+    disk_quota: 2G
+    buildpacks: [nodejs_buildpack]
+    command: npm start -- -H 0.0.0.0 -p $PORT
+    health-check-type: http
+    health-check-http-endpoint: /
+    random-route: true
+    env:
+      NODE_ENV: production
+      NEXT_PUBLIC_API_URL: ""

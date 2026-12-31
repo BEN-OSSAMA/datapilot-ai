@@ -1,0 +1,30 @@
+{
+  "xsappname": "datapilot-ai",
+  "tenant-mode": "dedicated",
+  "scopes": [
+    {
+      "name": "$XSAPPNAME.Analyze",
+      "description": "Import and analyze own snapshots"
+    },
+    {
+      "name": "$XSAPPNAME.IntegrationAdmin",
+      "description": "Inspect AI configuration and trigger approved deployment checks"
+    }
+  ],
+  "role-templates": [
+    {
+      "name": "Analyst",
+      "description": "DataPilot analyst",
+      "scope-references": [
+        "$XSAPPNAME.Analyze"
+      ]
+    },
+    {
+      "name": "IntegrationAdmin",
+      "description": "DataPilot integration operator",
+      "scope-references": [
+        "$XSAPPNAME.IntegrationAdmin"
+      ]
+    }
+  ]
+}

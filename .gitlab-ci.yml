@@ -1,0 +1,53 @@
+stages: [verify, package, deploy]
+api:
+  stage: verify
+  image: python:3.13
+  script:
+    - cd apps/api
+    - pip install -r requirements.txt
+    - pip check
+    - ruff check app tests migrations ../../scripts
+    - ruff format --check app tests migrations ../../scripts
+    - python -m pytest -q
+    - python ../../scripts/validate_deployment.py
+web:
+  stage: verify
+  image: node:24
+  script:
+    - cd apps/web
+    - npm ci
+    - npm run lint
+    - node --test tests/*.test.mjs
+    - npm run build
+    - node_modules/.bin/tsc --noEmit
+package_qa:
+  stage: package
+  tags: [datapilot-btp]
+  rules:
+    - if: '$CI_COMMIT_REF_PROTECTED == "true" && $ENABLE_QA_PACKAGE == "true"'
+  script:
+    - npm ci --prefix apps/web
+    - mbt validate
+    - mbt build -p cf
+    - python3 scripts/validate_deployment.py mta_archives/*.mtar
+  artifacts:
+    paths: [mta_archives/*.mtar]
+    expire_in: 1 day
+deploy_qa:
+  stage: deploy
+  tags: [datapilot-btp]
+  environment: datapilot-qa
+  resource_group: datapilot-qa
+  needs: [package_qa]
+  rules:
+    - if: '$CI_COMMIT_REF_PROTECTED == "true" && $ENABLE_QA_PACKAGE == "true"'
+      when: manual
+  script:
+    - test "$APPROVED_QA_COMMIT" = "$CI_COMMIT_SHA"
+    - test -n "$CF_QA_API" && test -n "$CF_QA_ORG" && test -n "$CF_QA_SPACE"
+    - export CF_HOME="$(mktemp -d)"
+    - trap 'cf logout >/dev/null 2>&1 || true' EXIT
+    - cf api "$CF_QA_API"
+    - cf auth --client-credentials
+    - cf target -o "$CF_QA_ORG" -s "$CF_QA_SPACE"
+    - cf deploy mta_archives/*.mtar --no-start

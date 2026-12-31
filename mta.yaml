@@ -1,0 +1,48 @@
+_schema-version: "3.3"
+ID: datapilot-ai
+version: 0.3.0
+modules:
+  - name: datapilot-api
+    type: python
+    path: apps/api
+    parameters:
+      buildpack: python_buildpack
+      memory: 2G
+      disk-quota: 3G
+      command: python -m uvicorn app.main:app --host 0.0.0.0 --port $PORT --no-access-log --log-level info
+      health-check-type: http
+      health-check-http-endpoint: /health
+      no-start: true
+    properties:
+      APP_ENV: production
+      AI_CORE_ENABLED: "false"
+      AI_ALLOW_PROBE: "false"
+    requires:
+      - name: datapilot-auth
+    build-parameters:
+      builder: custom
+      commands:
+        - python3 ../../scripts/package_cf.py api
+      build-result: cf-stage
+  - name: datapilot-web
+    type: nodejs
+    path: apps/web
+    parameters:
+      buildpack: nodejs_buildpack
+      memory: 1G
+      disk-quota: 2G
+      command: npm start -- -H 0.0.0.0 -p $PORT
+      health-check-type: http
+      health-check-http-endpoint: /
+    properties:
+      NODE_ENV: production
+      NEXT_PUBLIC_API_URL: ""
+    build-parameters:
+      builder: custom
+      commands:
+        - env NEXT_PUBLIC_API_URL= npm run build
+        - python3 ../../scripts/package_cf.py web
+      build-result: cf-stage
+resources:
+  - name: datapilot-auth
+    type: org.cloudfoundry.existing-service
