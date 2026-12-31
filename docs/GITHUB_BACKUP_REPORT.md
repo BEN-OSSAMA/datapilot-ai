@@ -5,8 +5,8 @@ Local baseline only. GitHub backup remains unverified.
 - Origin is https://github.com/BEN-OSSAMA/datapilot-ai.git for fetch and push.
 - Branch `main` began with no local history or index entries.
 - Baseline commit `3701ca8b64a29b6f92fa785ef2b07d7a8ecce5c0` contains 79 files. This report follows in a separate commit.
-- Private visibility is expected but unverified. GitHub CLI was unavailable and HTTPS Git authentication failed before remote references could be read.
-- The user authorized the first normal push to origin/main on 2026-12-31, conditional on private visibility, remote history, tag and security checks. No push attempted. The configured credential helper could not run basctl. Anonymous API access returned HTTP 404, which cannot establish visibility. Remote commit comparison is pending. Annotated tag `v0.3.0-phase3` has not been created locally. Remote tag status is unknown.
+- On 2026-12-31 the GitHub API twice returned public visibility for BEN-OSSAMA/datapilot-ai. Anonymous git ls-remote succeeded and advertised no refs, including no branches or tags. Write access remains unverified.
+- The user authorized a normal push to main conditional on private visibility. Publication is blocked because the repository is public. No push was attempted and no tag was created. Remote HEAD verification remains pending.
 
 ## Scope and security
 
